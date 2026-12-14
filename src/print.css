@@ -3,6 +3,12 @@
 @media print {
   @page { margin: 14mm 12mm; }
   :root, body { background: #fff !important; color: #111 !important; }
+  /* The screen theme is dark; printed pages stay black-on-white. */
+  #root, #root * { color: #111 !important; }
+  .profile-card { background: #fff !important; }
+  .profile-card .tags, .profile-card .tags button, .profile-card .tags span,
+  .project-card .tags, .project-card .tags button, .project-card .tags span,
+  .hero-copy>.demo-banner { background: none !important; }
   .skip-link, .topbar nav, .top-contact, .hero-aside, .hero-actions, .hero-example, .hero-meta,
   .chat-card, .avatar-button, .skill-picker, .developer-section, .footer a,
   .project-content .tags, .project-art { display: none !important; }

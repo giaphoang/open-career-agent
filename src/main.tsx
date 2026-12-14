@@ -10,6 +10,7 @@ import { PerformancePanel } from './PerformancePanel';
 import { CandidateStudio } from './CandidateStudio';
 import { BuiltWith } from './BuiltWith';
 import { ProjectHighlights } from './ProjectHighlights';
+import zapPhoto from './assets/zap-photo.webp';
 import './style.css';
 import './print.css';
 
@@ -29,7 +30,7 @@ function EvidenceLinks({ evidence }: { evidence: Evidence[] }) {
 }
 function Sources({ ids }: { ids: string[] }) { return <EvidenceLinks evidence={profile.evidence.filter(item => ids.includes(item.id))} />; }
 function Avatar({ speaking = false }: { speaking?: boolean }) {
-  return <div className={`avatar ${speaking ? 'speaking' : ''}`} aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="50" fill="#d9e9c4"/><path d="M14 100c2-23 16-35 36-35s34 12 36 35" fill="#254e40"/><path d="M31 43c0-20 9-29 20-29 14 0 21 11 20 30l-3 13c-3 10-10 16-18 16s-15-6-18-16z" fill="#dca97d"/><path d="M30 43c-3-18 5-30 19-31 15-2 25 9 22 31-4-3-6-8-7-14-8 6-20 8-33 7z" fill="#29362e"/><g className="eyes" fill="#29362e"><ellipse cx="42" cy="46" rx="2" ry="2.5"/><ellipse cx="59" cy="46" rx="2" ry="2.5"/></g><path className="mouth" d="M45 57q5 4 10 0" stroke="#764d3d" strokeWidth="2" strokeLinecap="round"/></svg></div>;
+  return <div className={`avatar ${speaking ? 'speaking' : ''}`} aria-hidden="true"><img src={zapPhoto} alt="" /></div>;
 }
 const infoAnswer = (text: string, followUp?: string, evidence: Evidence[] = []): Answer => ({ kind: 'related', text, evidence, ...(followUp ? { followUp } : {}) });
 
