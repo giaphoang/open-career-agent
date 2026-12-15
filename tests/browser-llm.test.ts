@@ -36,6 +36,29 @@ describe('browser Prompt API', () => {
     expect(session.destroy).toHaveBeenCalledOnce();
   });
 
+  it('accepts a count only when a selected authored fact states it and tells the model not to derive counts', async () => {
+    const countFaq = { id: 'merged-prs', questions: ['How many merged PRs does Alex have?'],
+      answer: 'The public profile lists 4 projects and 1 merged pull request.', evidenceIds: ['orders'], followUp: 'Would you like details?' };
+    const countProfile = { ...profile, faq: [...profile.faq, countFaq] };
+    const countFactId = `faq.${countProfile.faq.length - 1}`;
+    const clone = { prompt: vi.fn(async (_input: string) => JSON.stringify({ kind: 'answer', text: 'Alex has 1 merged pull request.', factIds: [countFactId] })), destroy: vi.fn() };
+    const session = { clone: vi.fn(async () => clone), destroy: vi.fn() };
+    vi.stubGlobal('LanguageModel', { availability: async () => 'available', create: async () => session });
+    const model = await enableNativeModel({ signal: new AbortController().signal });
+    const result = await model.reply('How many merged PRs does Alex have?', countProfile, [], new AbortController().signal);
+    expect(result).toMatchObject({ kind: 'answer' });
+    if (result.kind === 'answer') {
+      expect(result.answer.text).toContain(countFaq.answer);
+      expect(result.answer.text).not.toContain('Alex has 1 merged pull request.');
+      expect(result.answer.evidence.map(item => item.id)).toEqual(['orders']);
+    }
+    const input = clone.prompt.mock.calls[0]![0];
+    expect(input).toContain('select a fact that states it explicitly');
+    expect(input).toContain('do not add numbers, percentages, dates, or absolute claims');
+    model.dispose();
+    expect(session.destroy).toHaveBeenCalledOnce();
+  });
+
   it('handles exact greetings without model inference, citations or career claims', async () => {
     // Chrome can produce kind:answer with empty factIds for Hello. Never rely on
     // the model to invent a fact reference for a harmless salutation.
