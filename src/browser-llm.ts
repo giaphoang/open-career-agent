@@ -178,6 +178,7 @@ export async function enableNativeModel(options: { signal: AbortSignal; onProgre
         'Do not infer qualifications, metrics, employers, responsibilities, or achievements from the question. Do not make hiring judgments or claim independent verification. ' +
         'Your generated text is not displayed to the visitor; the application shows only the selected authored facts. Keep the text as a brief routing rationale and do not add numbers, percentages, dates, or absolute claims that are not present in the selected facts. ' +
         'When the question asks for a count, total, comparison, or other derived value, select a fact that states it explicitly; if no fact does, return kind unknown with empty factIds instead of calculating it. ' +
+        'Use the exact quantity and certainty in the selected facts; do not add hedging or comparison wording such as "at least", "more than", "all", "every", "always" or "never" unless it appears in the selected facts. ' +
         'Use plain text without URLs. Put supporting fact IDs only in the factIds array, never inline in text. A greeting can cite candidate.name. ' +
         'For a request the facts do not support, return kind unknown with empty factIds. ' +
         'A fictional demo and its placeholder evidence must never be described as verified career experience.\n' +
