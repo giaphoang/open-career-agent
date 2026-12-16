@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T03:01:19.408Z",
+  "updatedAt": "2026-12-16T03:50:14.876Z",
   "evidence": [
     {
       "id": "github-repos",
@@ -51,7 +51,7 @@
         "How many open-source pull requests has Giap merged?",
         "How many merged pull requests has Giap contributed?"
       ],
-      "answer": "GitHub currently reports 17 public merged pull requests authored by Giap (checked 2026-12-15).",
+      "answer": "GitHub currently reports 17 public merged pull requests authored by Giap: 5 in repositories owned by others and 12 in Giap’s own repositories (checked 2026-12-15).",
       "evidenceIds": [
         "github-merged-prs"
       ],
@@ -64,7 +64,7 @@
         "How many public repositories does Giap have?",
         "How many non-fork repositories does Giap have?"
       ],
-      "answer": "GitHub currently lists 66 public repositories for Giap, including 35 non-fork repositories (checked 2026-12-15).",
+      "answer": "GitHub currently lists 67 public repositories for Giap, including 35 non-fork repositories (checked 2026-12-15).",
       "evidenceIds": [
         "github-repos",
         "github-profile"
@@ -127,7 +127,7 @@
   "context": [
     {
       "id": "github.repos",
-      "text": "Giap’s public non-fork project repositories on GitHub (34), checked 2026-12-15: autoER, Camellia, careflow, Chirp, CI-CD-Pipeline-on-AWS, DNA-Sequence-Assembly, Employee-Data-Processing, Eureka-music-app, fake_news_classification_LSTM, fin-agents-docker, Finbud-model, FullStack-Simple, giaphoang.github.io, GNN-UAV-Trajectory-Design, GoogleDoc, Hosfill, kafka-order-saga, Layout-Aware-RAG, Maze-Seach, MealLine, Multiagent-Simple, netguard, opsbook-realtime-booking-platform, PatrolLens, Plagiarism-Detector, pop-blog-sites, pulsestream, Queuemaxxing, Real-Time-Chat-App, RTLForge-DeepSeek, SiteAnnotate, TenantBill, Unet_MRI_Segmentation, Zap_portfolio.",
+      "text": "Giap’s public non-fork repositories on GitHub (35), checked 2026-12-15: autoER, Camellia, careflow, Chirp, CI-CD-Pipeline-on-AWS, DNA-Sequence-Assembly, Employee-Data-Processing, Eureka-music-app, fake_news_classification_LSTM, fin-agents-docker, Finbud-model, FullStack-Simple, giaphoang, giaphoang.github.io, GNN-UAV-Trajectory-Design, GoogleDoc, Hosfill, kafka-order-saga, Layout-Aware-RAG, Maze-Seach, MealLine, Multiagent-Simple, netguard, opsbook-realtime-booking-platform, PatrolLens, Plagiarism-Detector, pop-blog-sites, pulsestream, Queuemaxxing, Real-Time-Chat-App, RTLForge-DeepSeek, SiteAnnotate, TenantBill, Unet_MRI_Segmentation, Zap_portfolio.",
       "evidenceIds": [
         "github-repos"
       ]
@@ -274,7 +274,7 @@
     },
     {
       "id": "github.merged-prs",
-      "text": "GitHub currently lists 17 public merged PRs authored by Giap, checked 2026-12-15. By repository: apple/servicetalk: 4; giaphoang/netguard: 4; giaphoang/giaphoang: 4; giaphoang/Eureka-music-app: 4; Trungsherlock/distributed-text-analytics: 1. Recent: apple/servicetalk#3697 http: populate the scheme for single-address client requests; apple/servicetalk#3694 dns-discovery-netty: protect observer TTLs and polling across second boundaries; giaphoang/netguard#4 Verify the recruiter release against the published files; giaphoang/netguard#3 Publish the NetGuard recruiter demo from GitHub; giaphoang/netguard#2 Netguard ubuntu arm64; giaphoang/netguard#1 Netguard ubuntu arm64; apple/servicetalk#3696 buffer-api: expose buffer contents as byte arrays; apple/servicetalk#3695 examples-grpc-errors: demonstrate application exception mapping.",
+      "text": "GitHub currently lists 17 public merged PRs authored by Giap (5 in repositories owned by others and 12 in Giap’s own repositories), checked 2026-12-15. By repository: apple/servicetalk: 4; giaphoang/netguard: 4; giaphoang/giaphoang: 4; giaphoang/Eureka-music-app: 4; Trungsherlock/distributed-text-analytics: 1. Recent: apple/servicetalk#3697 http: populate the scheme for single-address client requests; apple/servicetalk#3694 dns-discovery-netty: protect observer TTLs and polling across second boundaries; giaphoang/netguard#4 Verify the recruiter release against the published files; giaphoang/netguard#3 Publish the NetGuard recruiter demo from GitHub; giaphoang/netguard#2 Netguard ubuntu arm64; giaphoang/netguard#1 Netguard ubuntu arm64; apple/servicetalk#3696 buffer-api: expose buffer contents as byte arrays; apple/servicetalk#3695 examples-grpc-errors: demonstrate application exception mapping.",
       "evidenceIds": [
         "github-merged-prs"
       ]

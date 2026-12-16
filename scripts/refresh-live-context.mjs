@@ -151,10 +151,10 @@ async function buildContext({ profile, resume }) {
 
   const context = [];
   const faq = [];
-  const repoList = projectRepos.map(repo => repo.name).sort((a, b) => a.localeCompare(b));
+  const repoList = own.map(repo => repo.name).sort((a, b) => a.localeCompare(b));
   context.push({
     id: 'github.repos',
-    text: `Giap’s public non-fork project repositories on GitHub (${repoList.length}), checked ${date}: ${repoList.join(', ')}.`,
+    text: `Giap’s public non-fork repositories on GitHub (${repoList.length}), checked ${date}: ${repoList.join(', ')}.`,
     evidenceIds: [githubReposId],
   });
   for (const repo of metadataRepos) {
@@ -190,11 +190,17 @@ async function buildContext({ profile, resume }) {
   }
 
   const mergedByRepo = new Map();
+  let ownMergedPrs = 0;
   for (const item of mergedDetails.items) {
     const parts = item.repository_url.split('/');
-    const repoName = `${parts[parts.length - 2]}/${parts[parts.length - 1]}`;
+    const repoOwner = parts[parts.length - 2];
+    if (repoOwner.toLowerCase() === owner.toLowerCase()) ownMergedPrs += 1;
+    const repoName = `${repoOwner}/${parts[parts.length - 1]}`;
     mergedByRepo.set(repoName, (mergedByRepo.get(repoName) || 0) + 1);
   }
+  const mergedBreakdown = merged.total_count === mergedDetails.items.length
+    ? `${merged.total_count - ownMergedPrs} in repositories owned by others and ${ownMergedPrs} in Giap’s own repositories`
+    : '';
   const repoCounts = [...mergedByRepo].sort((a, b) => b[1] - a[1]).map(([repo, count]) => `${repo}: ${count}`).join('; ');
   const recentMerges = mergedDetails.items.slice(0, 8).map(item => {
     const parts = item.repository_url.split('/');
@@ -202,7 +208,7 @@ async function buildContext({ profile, resume }) {
   }).join('; ');
   context.push({
     id: 'github.merged-prs',
-    text: `GitHub currently lists ${merged.total_count} public merged PRs authored by Giap${merged.total_count > mergedDetails.items.length ? ` (${mergedDetails.items.length} most recent inspected)` : ''}, checked ${date}.${repoCounts ? ` By repository: ${repoCounts}.` : ''}${recentMerges ? ` Recent: ${recentMerges}.` : ''}`,
+    text: `GitHub currently lists ${merged.total_count} public merged PRs authored by Giap${mergedBreakdown ? ` (${mergedBreakdown})` : ''}${merged.total_count > mergedDetails.items.length ? ` (${mergedDetails.items.length} most recent inspected)` : ''}, checked ${date}.${repoCounts ? ` By repository: ${repoCounts}.` : ''}${recentMerges ? ` Recent: ${recentMerges}.` : ''}`,
     evidenceIds: [mergedPrsId],
   });
 
@@ -235,7 +241,7 @@ async function buildContext({ profile, resume }) {
       'How many open-source pull requests has Giap merged?',
       'How many merged pull requests has Giap contributed?',
     ],
-    answer: `GitHub currently reports ${merged.total_count} public merged pull requests authored by Giap (checked ${date}).`,
+    answer: `GitHub currently reports ${merged.total_count} public merged pull requests authored by Giap${mergedBreakdown ? `: ${mergedBreakdown}` : ''} (checked ${date}).`,
     evidenceIds: [mergedPrsId],
     followUp: 'Would you like the list of merged PRs or the repositories they belong to?',
   });
