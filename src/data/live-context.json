@@ -1,0 +1,304 @@
+{
+  "updatedAt": "2026-12-16T03:01:19.408Z",
+  "evidence": [
+    {
+      "id": "github-repos",
+      "label": "GitHub · Giap’s public repositories",
+      "url": "https://github.com/giaphoang?tab=repositories"
+    },
+    {
+      "id": "github-merged-prs",
+      "label": "GitHub · merged PRs authored by Giap",
+      "url": "https://github.com/search?q=author%3Agiaphoang%20is%3Apr%20is%3Amerged%20is%3Apublic&type=pullrequests"
+    },
+    {
+      "id": "resume",
+      "label": "Giap Nguyen · resume",
+      "url": "https://giaphoang.github.io/open-career-agent/resume.html"
+    },
+    {
+      "id": "github-profile-readme",
+      "label": "GitHub · Giap’s profile README",
+      "url": "https://github.com/giaphoang/giaphoang"
+    },
+    {
+      "id": "gh-repo-kafka-order-saga",
+      "label": "GitHub · kafka-order-saga",
+      "url": "https://github.com/giaphoang/kafka-order-saga"
+    },
+    {
+      "id": "gh-repo-netguard",
+      "label": "GitHub · netguard",
+      "url": "https://github.com/giaphoang/netguard"
+    },
+    {
+      "id": "gh-repo-careflow",
+      "label": "GitHub · careflow",
+      "url": "https://github.com/giaphoang/careflow"
+    },
+    {
+      "id": "gh-repo-pulsestream",
+      "label": "GitHub · pulsestream",
+      "url": "https://github.com/giaphoang/pulsestream"
+    }
+  ],
+  "faq": [
+    {
+      "id": "github-merged-prs",
+      "questions": [
+        "How many merged PRs does Giap have?",
+        "How many merged PR Giap have in opensource contribution?",
+        "How many open-source pull requests has Giap merged?",
+        "How many merged pull requests has Giap contributed?"
+      ],
+      "answer": "GitHub currently reports 17 public merged pull requests authored by Giap (checked 2026-12-15).",
+      "evidenceIds": [
+        "github-merged-prs"
+      ],
+      "followUp": "Would you like the list of merged PRs or the repositories they belong to?"
+    },
+    {
+      "id": "github-repos",
+      "questions": [
+        "How many repositories does Giap have?",
+        "How many public repositories does Giap have?",
+        "How many non-fork repositories does Giap have?"
+      ],
+      "answer": "GitHub currently lists 66 public repositories for Giap, including 35 non-fork repositories (checked 2026-12-15).",
+      "evidenceIds": [
+        "github-repos",
+        "github-profile"
+      ],
+      "followUp": "Would you like the most recently updated projects?"
+    },
+    {
+      "id": "github-latest-repo",
+      "questions": [
+        "What is Giap’s latest project?",
+        "What is Giap’s most recently updated repository?",
+        "What has Giap worked on most recently on GitHub?"
+      ],
+      "answer": "Giap’s most recently pushed non-fork project repository is kafka-order-saga (Java): Event-driven order fulfillment with Spring Boot microservices and Apache Kafka: transactional outbox, choreographed saga with compensation, idempotent consumers, retry topics and DLT, PostgreSQL. Last push: 2026-11-25.",
+      "evidenceIds": [
+        "gh-repo-kafka-order-saga"
+      ],
+      "followUp": "Would you like the repository link or more details?"
+    },
+    {
+      "id": "resume-awards",
+      "questions": [
+        "What awards has Giap won?",
+        "What competitions has Giap won?",
+        "Does Giap have any awards?"
+      ],
+      "answer": "Giap’s resume lists: 2nd Place Best Use of Qualcomm Edge AI in hackathon at New York University (300+ participants); Ranked 47th of 100 teams at the 2025 ICPC Northeast Regional.",
+      "evidenceIds": [
+        "resume"
+      ],
+      "followUp": "Would you like details on InsightLoop or the ICPC result?"
+    },
+    {
+      "id": "resume-insightloop",
+      "questions": [
+        "What is InsightLoop?",
+        "Tell me about InsightLoop.",
+        "What did Giap build at HackNYU?"
+      ],
+      "answer": "InsightLoop (HackNYU F25 Winner) is an on-device multimodal tutoring system. Led a team of 2 to launch an on-device multimodal tutoring system in 24 hours using JavaScript, React, FastAPI, Whisper, and WebRTC VAD to perform real-time hesitation and correctness analysis without cloud. Improved real-time intervention accuracy by fusing 3 multimodal signals: pause patterns, speech-rate shifts, and Whisper timestamp metadata to detect learner confusion and trigger targeted tutoring responses. Designed an end-to-end Edge AI pipeline on Snapdragon X Elite integrating PDF rendering, browser audio capture, on-device transcription, feature extraction, and fast reasoning loops to deliver private, low-latency tutoring.",
+      "evidenceIds": [
+        "resume"
+      ],
+      "followUp": "Would you like the stack or the demo details?"
+    },
+    {
+      "id": "resume-skills",
+      "questions": [
+        "What is Giap’s full technical skill set?",
+        "What technologies does Giap know?",
+        "What tools and technologies does Giap use?"
+      ],
+      "answer": "Giap’s resume lists these skills — Languages: Java, Python, Go, C++, C, C#, TypeScript, JavaScript, SQL; Frameworks: Node.js, Express, React, Next.js, ASP.NET Core, FastAPI, JUnit, Maven, Pytest, Jest, Playwright; Infrastructure: AWS, Azure, Docker, Kubernetes, Terraform, Linux, Prometheus, Grafana, OpenTelemetry; Platforms & Tools: PostgreSQL, MySQL, MongoDB, Firebase, SQLite, Redis, RabbitMQ, Kafka, Git, GitHub Actions.",
+      "evidenceIds": [
+        "resume"
+      ],
+      "followUp": "Which part of the stack should we explore?"
+    }
+  ],
+  "context": [
+    {
+      "id": "github.repos",
+      "text": "Giap’s public non-fork project repositories on GitHub (34), checked 2026-12-15: autoER, Camellia, careflow, Chirp, CI-CD-Pipeline-on-AWS, DNA-Sequence-Assembly, Employee-Data-Processing, Eureka-music-app, fake_news_classification_LSTM, fin-agents-docker, Finbud-model, FullStack-Simple, giaphoang.github.io, GNN-UAV-Trajectory-Design, GoogleDoc, Hosfill, kafka-order-saga, Layout-Aware-RAG, Maze-Seach, MealLine, Multiagent-Simple, netguard, opsbook-realtime-booking-platform, PatrolLens, Plagiarism-Detector, pop-blog-sites, pulsestream, Queuemaxxing, Real-Time-Chat-App, RTLForge-DeepSeek, SiteAnnotate, TenantBill, Unet_MRI_Segmentation, Zap_portfolio.",
+      "evidenceIds": [
+        "github-repos"
+      ]
+    },
+    {
+      "id": "github.repo.patrollens",
+      "text": "GitHub repository PatrolLens (Python): AI-powered evidence investigation for law-enforcement bodycam footage with multimodal search and timestamped event retrieval. Last push: 2026-08-29.",
+      "evidenceIds": [
+        "patrollens"
+      ]
+    },
+    {
+      "id": "github.repo.queuemaxxing",
+      "text": "GitHub repository Queuemaxxing (Go): A durable Go work queue with a real PostgreSQL CDC connector — replication buffering without AWS, in one local binary. Last push: 2026-08-27.",
+      "evidenceIds": [
+        "queuemaxxing"
+      ]
+    },
+    {
+      "id": "github.repo.opsbook-realtime-booking-platform",
+      "text": "GitHub repository opsbook-realtime-booking-platform (HTML): Real-Time Booking Operations Platform — ASP.NET Core SignalR push delivery (99.7% P95 latency reduction vs polling), Redis-cached server-rendered MVC pages, idempotent payment workflow, 47 MSTest tests Last push: 2026-10-26.",
+      "evidenceIds": [
+        "opsbook"
+      ]
+    },
+    {
+      "id": "github.repo.layout-aware-rag",
+      "text": "GitHub repository Layout-Aware-RAG (Jupyter Notebook): Layout aware document processing for long documents with tables, figures, complicated contents and RAG Last push: 2025-06-27.",
+      "evidenceIds": [
+        "layout-rag"
+      ]
+    },
+    {
+      "id": "github.repo.mealline",
+      "text": "GitHub repository MealLine (TypeScript): MealLine connects households to food assistance through a simple call, combining multilingual intake with automated shopping lists, inventory tracking, delivery coordination, and pantry analytics. Last push: 2026-10-09.",
+      "evidenceIds": [
+        "meal-line"
+      ]
+    },
+    {
+      "id": "github.repo.ci-cd-pipeline-on-aws",
+      "text": "GitHub repository CI-CD-Pipeline-on-AWS (HCL): Practice Docker, Terraform, Github Actions, AWS Last push: 2025-02-03.",
+      "evidenceIds": [
+        "cicd"
+      ]
+    },
+    {
+      "id": "github.repo.kafka-order-saga",
+      "text": "GitHub repository kafka-order-saga (Java): Event-driven order fulfillment with Spring Boot microservices and Apache Kafka: transactional outbox, choreographed saga with compensation, idempotent consumers, retry topics and DLT, PostgreSQL Last push: 2026-11-25.",
+      "evidenceIds": [
+        "gh-repo-kafka-order-saga"
+      ]
+    },
+    {
+      "id": "github.repo.netguard",
+      "text": "GitHub repository netguard (Python): Local FRRouting spine-leaf network reliability lab with verified failover and recorded replay Last push: 2026-11-21.",
+      "evidenceIds": [
+        "gh-repo-netguard"
+      ]
+    },
+    {
+      "id": "github.repo.careflow",
+      "text": "GitHub repository careflow (Java): Healthcare supply operations simulator: Java 21, Spring Boot, PostgreSQL, React, transactional reservations, idempotent fulfillment, and device lot traceability. Last push: 2026-10-26.",
+      "evidenceIds": [
+        "gh-repo-careflow"
+      ]
+    },
+    {
+      "id": "github.repo.pulsestream",
+      "text": "GitHub repository pulsestream (C): Synthetic cardiac device telemetry and clinic monitoring in C++20, extending DurableDeliveryQueue with PostgreSQL persistence, crash recovery, and verification. Last push: 2026-10-26.",
+      "evidenceIds": [
+        "gh-repo-pulsestream"
+      ]
+    },
+    {
+      "id": "github.readme.patrollens",
+      "text": "GitHub README (PatrolLens), excerpt: PatrolLens PatrolLens makes long body-worn camera video searchable with natural-language queries and returns verified timestamp intervals with supporting evidence. The implementation follows one rule: Cheap local models find where to look → Gemini verifies the retrieved clip → targeted refinement determines exactly when. It is not frame pooling and it does not upload an entire 90-minute video for every query. Architecture This resolves the original hard case—“the moment the person in the red jacket started shouting”—as three separate questions: 1. Does visual retrieval place a red-jacket person near this time? 2. Does audio retrieval place…",
+      "evidenceIds": [
+        "patrollens"
+      ]
+    },
+    {
+      "id": "github.readme.queuemaxxing",
+      "text": "GitHub README (Queuemaxxing), excerpt: Queuemaxxing Queuemaxxing is a durable local work queue and PostgreSQL CDC replication service written in Go. Its differentiator is simple deployment: durable segment files and a WAL provide persistence without Redis, Kafka, RabbitMQ, SQS, or another broker. Reach for it when a local-first, embedded, or single-node application needs explicit FIFO/LIFO, priority, delay, ACK/NACK, and replay semantics in one process. Features Quickstart Additional Questions for Artie / Queuemaxxing Core Semantics HTTP API Examples PostgreSQL CDC Connector Benchmarks Verification Status Architecture Overview Limitations and Roadmap Deeper Docs Features FIFO or…",
+      "evidenceIds": [
+        "queuemaxxing"
+      ]
+    },
+    {
+      "id": "github.readme.opsbook-realtime-booking-platform",
+      "text": "GitHub README (opsbook-realtime-booking-platform), excerpt: # 🍔 Real-Time Order Management System (SignalR) 📖 Overview This project is a restaurant order management system developed to practice Real-Time Web Applications using SignalR . The project is structured into two main parts: 1. Web API: The backend that handles database operations and logic. 2. Web UI: The frontend that consumes the API using HttpClient to display data. It features an N-Layer Architecture to ensure separation of concerns between Data Access, Business, and Presentation layers. 🚀 Key Features 📡 Real-Time Communication (SignalR) Live Table Status: When an order is placed, the table color changes instantly on the dashboard…",
+      "evidenceIds": [
+        "opsbook"
+      ]
+    },
+    {
+      "id": "github.readme.layout-aware-rag",
+      "text": "GitHub README (Layout-Aware-RAG), excerpt: Layout-Aware-Document-Extraction-Chunking-and-Indexing Prerequisite: Amazon Bedrock model access Deploy Embedding and Text Generation Large Language Models with SageMaker JumpStart Create OpenSearch Domian. This solution uses IAM as master user for fine-grained access control. This example notebook guides you through the process of utilizing Amazon Textract's layout feature. This feature allows you to extract content from your document while maintaining its layout and reading format. Amazon Textract Layout feature is able to detect the following sections: Titles Headers Sub-headers Text Tables Figures List Footers Page Numbers Key-Value…",
+      "evidenceIds": [
+        "layout-rag"
+      ]
+    },
+    {
+      "id": "github.readme.mealline",
+      "text": "GitHub README (MealLine), excerpt: MealLine One call. Food right next door. MealLine connects phone and text food requests to a pantry dashboard for inventory, household baskets, deliveries, and analytics. It combines a Pipecat voice agent with FEED pantry management to reduce technology, language, and accessibility barriers to food support. Quick start Install Node.js 24 or newer , then run these commands from the project folder: Open localhost:3003/feed/login and click Sign in as developer . Setup installs dependencies, creates the SQLite database, and adds sample food items on a fresh install. No .env file, PostgreSQL, email service, or AI keys are needed for this local…",
+      "evidenceIds": [
+        "meal-line"
+      ]
+    },
+    {
+      "id": "github.readme.kafka-order-saga",
+      "text": "GitHub README (kafka-order-saga), excerpt: Kafka Commerce Lab — Spring Boot microservices This is a runnable, production-shaped order-fulfilment workflow. It is deliberately more than a Hello Kafka demo: an HTTP order crosses four independently deployable services, survives duplicate delivery, and compensates inventory when payment fails. What is implemented Four Spring Boot microservices plus a shared event-contract module. Kafka in KRaft mode (no ZooKeeper), Kafka UI, and PostgreSQL through Docker Compose. Six partitions per business topic. Every record uses orderId as its key, preserving per-order ordering while allowing parallelism. Separate consumer groups: inventory, payments,…",
+      "evidenceIds": [
+        "gh-repo-kafka-order-saga"
+      ]
+    },
+    {
+      "id": "github.readme.netguard",
+      "text": "GitHub README (netguard), excerpt: NetGuard Open demo · Recorded Ubuntu run Play a recorded Ubuntu link failure, follow the BGP failover, and inspect the local Qwen diagnosis. Maintainers can publish the replay from Deploy recruiter demo. A local network reliability lab extending Erica Nordlöf’s MIT-licensed multi-site network platform. The separate six-node fabric runs real FRRouting eBGP and Linux forwarding. See provenance, original README and environment and topology decisions. Overview opens the Command Center. Select a link and ask NetGuard Agent “Why is this connection failing?” to inspect its routing and probe evidence. The sidebar opens the dedicated AI Agent,…",
+      "evidenceIds": [
+        "gh-repo-netguard"
+      ]
+    },
+    {
+      "id": "github.readme.careflow",
+      "text": "GitHub README (careflow), excerpt: CareFlow A healthcare supply operations simulator built on top of anshuBuilds/Hospital-Mangement-System. CareFlow adds transactional device inventory, clinical approvals, reservations, idempotent fulfillment, and persistent workflow audits to the existing hospital application. Java 21 · Spring Boot · Spring Security/JWT · Spring Data JPA · PostgreSQL · React · JUnit 5 · Mockito · Testcontainers · Docker Source repository: giaphoang/careflow. The portfolio focus is relevant to medical technology operations: synthetic device identifiers, lot traceability, expiry safeguards, quality holds, and verification evidence. This is an independent…",
+      "evidenceIds": [
+        "gh-repo-careflow"
+      ]
+    },
+    {
+      "id": "github.readme.pulsestream",
+      "text": "GitHub README (pulsestream), excerpt: PulseStream Reliable synthetic cardiac-device telemetry and clinic monitoring in C++20, built by extending the cloned IoTSharp/DurableDeliveryQueue. PulseStream adds POSIX HTTP/TCP ingestion, authenticated device registration, PostgreSQL idempotency, concurrent processing, transmission tracking, clinic notification review, audit history, and an operational dashboard. It is an independent portfolio simulator with engineering relevant to Medtronic-style connectivity workflows. Synthetic identifiers and events only; no diagnosis, ECG interpretation, device control, or emergency alerting. The upstream C queue is the actual durability engine. Its…",
+      "evidenceIds": [
+        "gh-repo-pulsestream"
+      ]
+    },
+    {
+      "id": "github.readme.profile",
+      "text": "GitHub profile README, excerpt: Hi, I'm Giap Hoang Nguyen 👋 Software Engineer · AI/ML & Distributed Systems Explore my interactive portfolio → Experience · Selected work · Personal site I'm a software engineer focused on building reliable AI systems, backend platforms, and distributed infrastructure—from agent orchestration and retrieval to networking, data pipelines, and production deployment. 🧠 Building AI/ML systems, backend services, and developer tooling ⚙️ Interested in distributed systems, cloud infrastructure, networking, and observability 🌐 Open to software engineering and AI/ML opportunities 📍 More context, project decisions, and public evidence are available…",
+      "evidenceIds": [
+        "github-profile-readme"
+      ]
+    },
+    {
+      "id": "github.merged-prs",
+      "text": "GitHub currently lists 17 public merged PRs authored by Giap, checked 2026-12-15. By repository: apple/servicetalk: 4; giaphoang/netguard: 4; giaphoang/giaphoang: 4; giaphoang/Eureka-music-app: 4; Trungsherlock/distributed-text-analytics: 1. Recent: apple/servicetalk#3697 http: populate the scheme for single-address client requests; apple/servicetalk#3694 dns-discovery-netty: protect observer TTLs and polling across second boundaries; giaphoang/netguard#4 Verify the recruiter release against the published files; giaphoang/netguard#3 Publish the NetGuard recruiter demo from GitHub; giaphoang/netguard#2 Netguard ubuntu arm64; giaphoang/netguard#1 Netguard ubuntu arm64; apple/servicetalk#3696 buffer-api: expose buffer contents as byte arrays; apple/servicetalk#3695 examples-grpc-errors: demonstrate application exception mapping.",
+      "evidenceIds": [
+        "github-merged-prs"
+      ]
+    },
+    {
+      "id": "resume.apple",
+      "text": "Resume — Apple (Remote), Open-Source Contributor — Distributed Systems & Networking, Oct 2026 – Present: Collaborated with 2 Apple staff engineers to eliminate duplicated byte-array conversion logic, developing a shared Java Buffer API across 3 backend integration areas and validating compatibility with 1,027 tests across 10 modules. Improved DNS reliability for large-scale distributed systems using Java, Netty, and JUnit 5 by developing 6 deterministic regression tests, validating 128 DNS tests and 40,446 repository-wide test cases. Enhanced gRPC error handling using Java and Protocol Buffers by implementing structured validation error mapping, successfully verifying 6 runtime scenarios.",
+      "evidenceIds": [
+        "resume"
+      ]
+    },
+    {
+      "id": "resume.finbud",
+      "text": "Resume — Finbud AI (Remote), Software Engineer Intern — Agentic AI & Platform Engineering, Jan 2025 – Sep 2025: Led 4 developers to build and deploy a multi-agent RAG system on Azure Container Instance over 1,000+ pages of financial literature, improving Context Recall@5 by 50% on a 100-query evaluation dataset. Developed an AutoGen ReAct multi-agent workflow orchestrating research, reasoning, and report-generation agents to automate financial analysis, reducing report generation from hours to an average of 2 minutes. Developed 40+ unit and 10+ integration tests using Pytest to verify backend APIs, RAG retrieval services, and error handling, automating regression testing through GitHub Actions CI to support application reliability. Automated CI/CD pipelines and deployment for crawler workflows using Terraform and GitHub Actions, provisioning Amazon ECR and AWS Lambda to replace manual deployment steps with repeatable releases. Deployed Llama-3.1-8B-Instruct on AWS SageMaker and instrumented inference latency with OpenTelemetry, measuring 200 ms p50 latency.",
+      "evidenceIds": [
+        "resume"
+      ]
+    },
+    {
+      "id": "resume.education",
+      "text": "Resume education — University of Massachusetts Amherst: B.S. Computer Science, Minor in Mathematics, Expected May 2026, GPA: 3.75/4.0.",
+      "evidenceIds": [
+        "resume"
+      ]
+    }
+  ]
+}

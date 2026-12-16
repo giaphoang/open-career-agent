@@ -1,0 +1,83 @@
+{
+  "name": "Giap Nguyen",
+  "headline": "Software Engineer · AI/ML & Distributed Systems",
+  "contact": [
+    {"label": "GitHub", "url": "https://github.com/giaphoang"},
+    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/giapnh/"}
+  ],
+  "education": {
+    "school": "University of Massachusetts Amherst",
+    "degree": "B.S. Computer Science, Minor in Mathematics",
+    "period": "Expected May 2026",
+    "detail": "GPA: 3.75/4.0"
+  },
+  "skills": [
+    {"label": "Languages", "items": ["Java", "Python", "Go", "C++", "C", "C#", "TypeScript", "JavaScript", "SQL"]},
+    {"label": "Frameworks", "items": ["Node.js", "Express", "React", "Next.js", "ASP.NET Core", "FastAPI", "JUnit", "Maven", "Pytest", "Jest", "Playwright"]},
+    {"label": "Infrastructure", "items": ["AWS", "Azure", "Docker", "Kubernetes", "Terraform", "Linux", "Prometheus", "Grafana", "OpenTelemetry"]},
+    {"label": "Platforms & Tools", "items": ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "SQLite", "Redis", "RabbitMQ", "Kafka", "Git", "GitHub Actions"]}
+  ],
+  "experience": [
+    {
+      "organization": "Apple",
+      "location": "Remote",
+      "title": "Open-Source Contributor — Distributed Systems & Networking",
+      "period": "Oct 2026 – Present",
+      "bullets": [
+        "Collaborated with 2 Apple staff engineers to eliminate duplicated byte-array conversion logic, developing a shared Java Buffer API across 3 backend integration areas and validating compatibility with 1,027 tests across 10 modules.",
+        "Improved DNS reliability for large-scale distributed systems using Java, Netty, and JUnit 5 by developing 6 deterministic regression tests, validating 128 DNS tests and 40,446 repository-wide test cases.",
+        "Enhanced gRPC error handling using Java and Protocol Buffers by implementing structured validation error mapping, successfully verifying 6 runtime scenarios."
+      ]
+    },
+    {
+      "organization": "Finbud AI",
+      "location": "Remote",
+      "title": "Software Engineer Intern — Agentic AI & Platform Engineering",
+      "period": "Jan 2025 – Sep 2025",
+      "bullets": [
+        "Led 4 developers to build and deploy a multi-agent RAG system on Azure Container Instance over 1,000+ pages of financial literature, improving Context Recall@5 by 50% on a 100-query evaluation dataset.",
+        "Developed an AutoGen ReAct multi-agent workflow orchestrating research, reasoning, and report-generation agents to automate financial analysis, reducing report generation from hours to an average of 2 minutes.",
+        "Developed 40+ unit and 10+ integration tests using Pytest to verify backend APIs, RAG retrieval services, and error handling, automating regression testing through GitHub Actions CI to support application reliability.",
+        "Automated CI/CD pipelines and deployment for crawler workflows using Terraform and GitHub Actions, provisioning Amazon ECR and AWS Lambda to replace manual deployment steps with repeatable releases.",
+        "Deployed Llama-3.1-8B-Instruct on AWS SageMaker and instrumented inference latency with OpenTelemetry, measuring 200 ms p50 latency."
+      ]
+    },
+    {
+      "organization": "FPT Smart Cloud",
+      "location": "Hanoi, Vietnam",
+      "title": "AI Engineer Intern",
+      "period": "Aug 2024 – Sep 2024",
+      "bullets": [
+        "Designed a financial-news preprocessing pipeline with BeautifulSoup, creating a corpus of 14,000 sentences and 300,000 words from VnExpress stock articles.",
+        "Fine-tuned XLM-RoBERTa for Named Entity Recognition (NER) on Vietnamese stock-market news, achieving 75% F1."
+      ]
+    },
+    {
+      "organization": "FPT Software AI Center",
+      "location": "Hanoi, Vietnam",
+      "title": "AI Engineer Intern",
+      "period": "Jun 2023 – Sep 2023",
+      "bullets": [
+        "Optimized Falcon 1B LLM inference with TensorRT and ONNX Runtime, accelerating decoder-only Transformer execution to reduce latency by 4× and lower GPU memory usage.",
+        "Trained a computer vision model by PyTorch for table detection on SEC 10-K/10-Q filings, improving 80% accuracy.",
+        "Built an OpenCV augmentation pipeline that quadrupled document-vision training data and reduced labeling effort."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "InsightLoop",
+      "badge": "HackNYU F25 Winner",
+      "stack": ["Python", "React", "Node.js", "FastAPI", "ONNX", "QNN"],
+      "bullets": [
+        "Led a team of 2 to launch an on-device multimodal tutoring system in 24 hours using JavaScript, React, FastAPI, Whisper, and WebRTC VAD to perform real-time hesitation and correctness analysis without cloud.",
+        "Improved real-time intervention accuracy by fusing 3 multimodal signals: pause patterns, speech-rate shifts, and Whisper timestamp metadata to detect learner confusion and trigger targeted tutoring responses.",
+        "Designed an end-to-end Edge AI pipeline on Snapdragon X Elite integrating PDF rendering, browser audio capture, on-device transcription, feature extraction, and fast reasoning loops to deliver private, low-latency tutoring."
+      ]
+    }
+  ],
+  "awards": [
+    "2nd Place Best Use of Qualcomm Edge AI in hackathon at New York University (300+ participants)",
+    "Ranked 47th of 100 teams at the 2025 ICPC Northeast Regional"
+  ]
+}

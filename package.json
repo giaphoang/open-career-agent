@@ -9,7 +9,9 @@
     "test": "vitest run",
     "evaluate": "node --experimental-strip-types scripts/evaluate.mjs",
     "preview": "vite preview",
-    "evaluate:corpus": "node --experimental-strip-types scripts/evaluate-corpus.mjs"
+    "evaluate:corpus": "node --experimental-strip-types scripts/evaluate-corpus.mjs",
+    "resume:build": "node scripts/build-resume-page.mjs",
+    "refresh:context": "node --experimental-strip-types scripts/refresh-live-context.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

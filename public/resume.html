@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="index, follow" />
+    <title>Giap Nguyen — Resume</title>
+    <style>
+      :root { color-scheme: dark; --line: #292524; --muted: #a8a29e; --text: #d6d3d1; --strong: #fafaf9; --surface: #0c0a09; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #000; color: var(--text); font: 15px/1.65 'DM Sans', system-ui, sans-serif; }
+      main { width: min(920px, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 3rem; }
+      header, section { border-bottom: 1px solid var(--line); padding: 1.4rem 0; }
+      header { padding-top: 0; }
+      .eyebrow { margin: 0 0 .4rem; color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 0; color: var(--strong); font: 400 clamp(2.2rem, 6vw, 3.6rem)/1.05 Georgia, serif; letter-spacing: -.03em; }
+      .headline { margin: .5rem 0 1rem; color: var(--text); font-weight: 600; }
+      nav { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; }
+      a { color: var(--strong); text-underline-offset: .2em; }
+      h2 { margin: 0 0 1rem; color: var(--muted); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+      h3 { margin: 0; color: var(--strong); font-size: 1.05rem; }
+      h3 span { color: var(--muted); font-weight: 400; }
+      .period, .stack { margin: .1rem 0 0; color: var(--muted); font-size: .85rem; }
+      .role, .project { padding: 0 0 1.2rem; }
+      .role:last-child, .project:last-child { padding-bottom: 0; }
+      .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+      .role-title { margin: .15rem 0 .55rem; font-weight: 700; }
+      .badge { margin-left: .35rem; padding: .15rem .45rem; border: 1px solid #44403c; border-radius: 999px; color: var(--text); font-size: .7rem; font-weight: 600; vertical-align: middle; }
+      ul { margin: .35rem 0 0; padding-left: 1.15rem; }
+      li { margin: .3rem 0; }
+      p { margin: .4rem 0; }
+      footer { padding-top: 1.6rem; color: var(--muted); font-size: .85rem; }
+      @media print {
+        :root { color-scheme: light; }
+        body { background: #fff; color: #111; }
+        main { width: auto; padding: 0; }
+        h1, h3, a, strong { color: #111; }
+        .eyebrow, h2, h3 span, .period, .stack, footer, .badge { color: #444; }
+        header, section { border-color: #bbb; }
+        .badge { border-color: #888; }
+        a { text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Resume</p>
+        <h1>Giap Nguyen</h1>
+        <p class="headline">Software Engineer · AI/ML &amp; Distributed Systems</p>
+        <nav aria-label="Contact"><a href="https://github.com/giaphoang">GitHub ↗</a><a href="https://www.linkedin.com/in/giapnh/">LinkedIn ↗</a></nav>
+      </header>
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <h3>University of Massachusetts Amherst</h3>
+        <p>B.S. Computer Science, Minor in Mathematics · Expected May 2026</p>
+        <p class="stack">GPA: 3.75/4.0</p>
+      </section>
+      <section aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <p><strong>Languages:</strong> Java, Python, Go, C++, C, C#, TypeScript, JavaScript, SQL</p><p><strong>Frameworks:</strong> Node.js, Express, React, Next.js, ASP.NET Core, FastAPI, JUnit, Maven, Pytest, Jest, Playwright</p><p><strong>Infrastructure:</strong> AWS, Azure, Docker, Kubernetes, Terraform, Linux, Prometheus, Grafana, OpenTelemetry</p><p><strong>Platforms &amp; Tools:</strong> PostgreSQL, MySQL, MongoDB, Firebase, SQLite, Redis, RabbitMQ, Kafka, Git, GitHub Actions</p>
+      </section>
+      <section aria-labelledby="experience">
+        <h2 id="experience">Work Experience</h2>
+        
+        <article class="role">
+          <div class="role-head">
+            <h3>Apple <span>· Remote</span></h3>
+            <p class="period">Oct 2026 – Present</p>
+          </div>
+          <p class="role-title">Open-Source Contributor — Distributed Systems &amp; Networking</p>
+          <ul><li>Collaborated with 2 Apple staff engineers to eliminate duplicated byte-array conversion logic, developing a shared Java Buffer API across 3 backend integration areas and validating compatibility with 1,027 tests across 10 modules.</li><li>Improved DNS reliability for large-scale distributed systems using Java, Netty, and JUnit 5 by developing 6 deterministic regression tests, validating 128 DNS tests and 40,446 repository-wide test cases.</li><li>Enhanced gRPC error handling using Java and Protocol Buffers by implementing structured validation error mapping, successfully verifying 6 runtime scenarios.</li></ul>
+        </article>
+        <article class="role">
+          <div class="role-head">
+            <h3>Finbud AI <span>· Remote</span></h3>
+            <p class="period">Jan 2025 – Sep 2025</p>
+          </div>
+          <p class="role-title">Software Engineer Intern — Agentic AI &amp; Platform Engineering</p>
+          <ul><li>Led 4 developers to build and deploy a multi-agent RAG system on Azure Container Instance over 1,000+ pages of financial literature, improving Context Recall@5 by 50% on a 100-query evaluation dataset.</li><li>Developed an AutoGen ReAct multi-agent workflow orchestrating research, reasoning, and report-generation agents to automate financial analysis, reducing report generation from hours to an average of 2 minutes.</li><li>Developed 40+ unit and 10+ integration tests using Pytest to verify backend APIs, RAG retrieval services, and error handling, automating regression testing through GitHub Actions CI to support application reliability.</li><li>Automated CI/CD pipelines and deployment for crawler workflows using Terraform and GitHub Actions, provisioning Amazon ECR and AWS Lambda to replace manual deployment steps with repeatable releases.</li><li>Deployed Llama-3.1-8B-Instruct on AWS SageMaker and instrumented inference latency with OpenTelemetry, measuring 200 ms p50 latency.</li></ul>
+        </article>
+        <article class="role">
+          <div class="role-head">
+            <h3>FPT Smart Cloud <span>· Hanoi, Vietnam</span></h3>
+            <p class="period">Aug 2024 – Sep 2024</p>
+          </div>
+          <p class="role-title">AI Engineer Intern</p>
+          <ul><li>Designed a financial-news preprocessing pipeline with BeautifulSoup, creating a corpus of 14,000 sentences and 300,000 words from VnExpress stock articles.</li><li>Fine-tuned XLM-RoBERTa for Named Entity Recognition (NER) on Vietnamese stock-market news, achieving 75% F1.</li></ul>
+        </article>
+        <article class="role">
+          <div class="role-head">
+            <h3>FPT Software AI Center <span>· Hanoi, Vietnam</span></h3>
+            <p class="period">Jun 2023 – Sep 2023</p>
+          </div>
+          <p class="role-title">AI Engineer Intern</p>
+          <ul><li>Optimized Falcon 1B LLM inference with TensorRT and ONNX Runtime, accelerating decoder-only Transformer execution to reduce latency by 4× and lower GPU memory usage.</li><li>Trained a computer vision model by PyTorch for table detection on SEC 10-K/10-Q filings, improving 80% accuracy.</li><li>Built an OpenCV augmentation pipeline that quadrupled document-vision training data and reduced labeling effort.</li></ul>
+        </article>
+      </section>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Project</h2>
+        
+        <article class="project">
+          <h3>InsightLoop <span class="badge">HackNYU F25 Winner</span></h3>
+          <p class="stack">Python · React · Node.js · FastAPI · ONNX · QNN</p>
+          <ul><li>Led a team of 2 to launch an on-device multimodal tutoring system in 24 hours using JavaScript, React, FastAPI, Whisper, and WebRTC VAD to perform real-time hesitation and correctness analysis without cloud.</li><li>Improved real-time intervention accuracy by fusing 3 multimodal signals: pause patterns, speech-rate shifts, and Whisper timestamp metadata to detect learner confusion and trigger targeted tutoring responses.</li><li>Designed an end-to-end Edge AI pipeline on Snapdragon X Elite integrating PDF rendering, browser audio capture, on-device transcription, feature extraction, and fast reasoning loops to deliver private, low-latency tutoring.</li></ul>
+        </article>
+      </section>
+      <section aria-labelledby="awards">
+        <h2 id="awards">Awards &amp; Achievements</h2>
+        <ul><li>2nd Place Best Use of Qualcomm Edge AI in hackathon at New York University (300+ participants)</li><li>Ranked 47th of 100 teams at the 2025 ICPC Northeast Regional</li></ul>
+      </section>
+      <footer><a href="./">← Back to the portfolio</a></footer>
+    </main>
+  </body>
+</html>

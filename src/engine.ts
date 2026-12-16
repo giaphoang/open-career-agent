@@ -5,6 +5,7 @@ export interface Profile {
   skills: { name: string; category: string; evidenceIds: string[] }[];
   projects: { id: string; name: string; role: string; summary: string; stack: string[]; evidenceIds: string[]; highlights?: string[] }[];
   timeline: { period: string; title: string; organization: string; detail: string; evidenceIds: string[] }[];
+  context?: { id: string; text: string; evidenceIds: string[] }[];
   evidence: Evidence[];
   faq: { id: string; questions: string[]; answer: string; evidenceIds: string[]; followUp: string }[];
 }
@@ -82,7 +83,7 @@ export function isFictionalSampleProfile(candidate: Profile['candidate']): boole
 
 /** Parse and validate user-edited JSON before it reaches the UI or engine. */
 export function validateProfile(value: unknown): Profile {
-  const root = object(value, 'profile', ['candidate', 'skills', 'projects', 'timeline', 'evidence', 'faq']);
+  const root = object(value, 'profile', ['candidate', 'skills', 'projects', 'timeline', 'context', 'evidence', 'faq']);
   const c = object(root.candidate, 'candidate', ['name', 'headline', 'headlineEvidenceIds', 'location', 'summary', 'summaryEvidenceIds', 'availability', 'contact']);
   const candidate = {
     name: string(c.name, 'candidate.name'), headline: string(c.headline, 'candidate.headline'), headlineEvidenceIds: cited(c.headlineEvidenceIds, 'candidate.headlineEvidenceIds'),
@@ -115,14 +116,23 @@ export function validateProfile(value: unknown): Profile {
     if (!questions.length) throw new Error(`${path}.questions must have at least one question`);
     return { id: string(o.id, `${path}.id`), questions, answer: string(o.answer, `${path}.answer`), evidenceIds: cited(o.evidenceIds, `${path}.evidenceIds`), followUp: string(o.followUp, `${path}.followUp`) };
   });
+  const context = root.context === undefined ? undefined : array(root.context, 'context', (item, path) => {
+    const o = object(item, path, ['id', 'text', 'evidenceIds']);
+    return { id: string(o.id, `${path}.id`), text: string(o.text, `${path}.text`), evidenceIds: cited(o.evidenceIds, `${path}.evidenceIds`) };
+  });
   const ids = new Set<string>();
   for (const source of evidence) {
     if (ids.has(source.id)) throw new Error(`Duplicate evidence id: ${source.id}`);
     ids.add(source.id);
   }
   for (const id of [...candidate.headlineEvidenceIds, ...candidate.summaryEvidenceIds]) if (!ids.has(id)) throw new Error(`Unknown evidence id: ${id}`);
-  for (const item of [...skills, ...projects, ...timeline, ...faq]) {
+  for (const item of [...skills, ...projects, ...timeline, ...faq, ...(context ?? [])]) {
     for (const id of item.evidenceIds) if (!ids.has(id)) throw new Error(`Unknown evidence id: ${id}`);
+  }
+  const contextIds = new Set<string>();
+  for (const item of context ?? []) {
+    if (contextIds.has(item.id)) throw new Error(`Duplicate context fact id: ${item.id}`);
+    contextIds.add(item.id);
   }
   const questionSet = new Set<string>();
   for (const item of faq) for (const question of item.questions) {
@@ -131,7 +141,7 @@ export function validateProfile(value: unknown): Profile {
     if (!normalized || questionSet.has(normalized)) throw new Error(`Duplicate or empty FAQ question: ${question}`);
     questionSet.add(normalized);
   }
-  return { candidate, skills, projects, timeline, evidence, faq };
+  return { candidate, skills, projects, timeline, ...(context === undefined ? {} : { context }), evidence, faq };
 }
 
 function normalize(value: string): string {

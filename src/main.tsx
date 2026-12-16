@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import rawProfile from './data/profile.json';
+import liveContext from './data/live-context.json';
+import { mergeLiveContext } from './live-context';
 import { advanceInterview, answerQuestion, isFictionalSampleProfile, isPlaceholderEvidenceUrl, searchCareer, startInterview, validateProfile, type Answer, type Evidence, type InterviewState } from './engine';
 import { enableNativeModel, getNativeModelAvailability, type ModelAvailability, type NativeModel } from './browser-llm';
 import { hasUnsupportedAbsolutePremise, hasUnsupportedQuantifiedPremise } from './quantified-claim';
@@ -14,7 +16,7 @@ import zapPhoto from './assets/zap-photo.webp';
 import './style.css';
 import './print.css';
 
-const profile = validateProfile(rawProfile);
+const profile = mergeLiveContext(validateProfile(rawProfile), liveContext);
 const isDemoProfile = isFictionalSampleProfile(profile.candidate);
 // The contact can be a public profile link (e.g. LinkedIn) or an email address.
 const contactIsLink = /^https:\/\//i.test(profile.candidate.contact);

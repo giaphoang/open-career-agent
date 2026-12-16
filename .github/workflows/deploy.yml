@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +24,11 @@ jobs:
       # Browser-only build: onnxruntime-node is transitive and its native binary
       # postinstall can time out; the app uses onnxruntime-web in the browser.
       - run: npm ci --ignore-scripts
+      - name: Refresh live GitHub and resume context
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run refresh:context
       - run: npm test
       - run: npm run evaluate
       - run: npm run evaluate:corpus

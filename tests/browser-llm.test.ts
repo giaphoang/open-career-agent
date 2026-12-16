@@ -59,6 +59,28 @@ describe('browser Prompt API', () => {
     expect(session.destroy).toHaveBeenCalledOnce();
   });
 
+  it('lets the model select a refreshed context fact and renders only the authored fact', async () => {
+    const contextProfile = { ...profile, context: [{
+      id: 'github.merged-prs',
+      text: 'GitHub currently reports 17 public merged pull requests authored by Alex.',
+      evidenceIds: ['orders'],
+    }] };
+    const clone = { prompt: vi.fn(async (_input: string) => JSON.stringify({ kind: 'answer', text: 'Alex has 17 public merged pull requests.', factIds: ['github.merged-prs'] })), destroy: vi.fn() };
+    const session = { clone: vi.fn(async () => clone), destroy: vi.fn() };
+    vi.stubGlobal('LanguageModel', { availability: async () => 'available', create: async () => session });
+    const model = await enableNativeModel({ signal: new AbortController().signal });
+    const result = await model.reply('How many merged PRs does Alex have?', contextProfile, [], new AbortController().signal);
+    expect(result).toMatchObject({ kind: 'answer' });
+    if (result.kind === 'answer') {
+      expect(result.answer.text).toContain(contextProfile.context[0]!.text);
+      expect(result.answer.text).not.toContain('Alex has 17 public merged pull requests.');
+      expect(result.answer.evidence.map(item => item.id)).toEqual(['orders']);
+    }
+    expect(clone.prompt.mock.calls[0]![0]).toContain('github.merged-prs');
+    model.dispose();
+    expect(session.destroy).toHaveBeenCalledOnce();
+  });
+
   it('handles exact greetings without model inference, citations or career claims', async () => {
     // Chrome can produce kind:answer with empty factIds for Hello. Never rely on
     // the model to invent a fact reference for a harmless salutation.

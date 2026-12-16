@@ -3,7 +3,14 @@ import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { answerQuestion, validateProfile } from '../src/engine.ts';
 
-const profile = validateProfile(JSON.parse(readFileSync(new URL('../src/data/profile.json', import.meta.url), 'utf8')));
+const baseProfile = JSON.parse(readFileSync(new URL('../src/data/profile.json', import.meta.url), 'utf8'));
+const liveContext = JSON.parse(readFileSync(new URL('../src/data/live-context.json', import.meta.url), 'utf8'));
+const profile = validateProfile({
+  ...baseProfile,
+  evidence: [...baseProfile.evidence, ...liveContext.evidence],
+  faq: [...baseProfile.faq, ...liveContext.faq],
+  context: [...(baseProfile.context ?? []), ...liveContext.context],
+});
 const sample = validateProfile(JSON.parse(readFileSync(new URL('../tests/fixtures/sample-profile.json', import.meta.url), 'utf8')));
 const checks = profile.faq.flatMap(item => item.questions.map(question => ({ question, expected: 'answer', profile })));
 checks.push({ question: 'What is your private salary?', expected: 'private', profile: sample });
